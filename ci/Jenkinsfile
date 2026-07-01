@@ -1,0 +1,38 @@
+pipeline {
+  agent any
+
+  environment {
+    IMAGE_NAME = 'relay:ci'
+  }
+
+  stages {
+    stage('Test') {
+      steps {
+        sh 'python -m pip install -r app/requirements.txt'
+        sh 'pytest'
+      }
+    }
+
+    stage('Docker Build') {
+      steps {
+        sh 'docker build -t $IMAGE_NAME app'
+      }
+    }
+
+    stage('Validate Manifests') {
+      steps {
+        sh 'kubectl apply --dry-run=client -f infra/k8s/'
+      }
+    }
+
+    stage('Terraform Validate') {
+      steps {
+        dir('infra/terraform') {
+          sh 'terraform fmt -check'
+          sh 'terraform init -backend=false'
+          sh 'terraform validate'
+        }
+      }
+    }
+  }
+}
