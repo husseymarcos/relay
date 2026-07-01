@@ -39,7 +39,7 @@ The API exposes:
 
 ## CI/CD
 
-`ci/Jenkinsfile` installs dependencies, runs tests, builds the Docker image, validates Kubernetes manifests with `kubectl --dry-run=client`, and runs `terraform fmt` plus `terraform validate`.
+`ci/Jenkinsfile` installs dependencies, runs tests and Kubernetes policy checks, builds the Docker image, validates Kubernetes manifests with `kubectl --dry-run=client`, and runs `terraform fmt` plus `terraform validate`.
 
 ## Kubernetes
 
